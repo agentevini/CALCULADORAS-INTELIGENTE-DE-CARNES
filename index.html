@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo Inteligente de Carnes</title>
+    <link rel="stylesheet" href="projeto.css">
+</head>
+
+<body>
+    <header class="header" id="header">
+        <h1>CALCULADORA INTELIGENTE DE CARNES</h1>
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="navbar" id="navbar">
+            <a id="selecionado" href="#" onclick="mostrarSecao('home', event)">HOME</a>
+            <a href="#" onclick="mostrarSecao('entrar', event)">ENTRAR</a>
+            <a href="#" onclick="abrirCadastro()">CADASTRAR</a>
+            <a href="#" onclick="mostrarSecao('assinar', event)">ASSINAR</a>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+
+        <section id="home" class="pagina">
+            <h2>Bem-vindo à Calculadora Inteligente de Carnes!</h2>
+
+            <div class="form-consumo">
+                <h3>Consumo no Lar</h3>
+                <label for="homensConsumo">Homens</label>
+                <input type="number" id="homensConsumo" placeholder="Qtd de homens">
+
+                <label for="mulheresConsumo">Mulheres</label>
+                <input type="number" id="mulheresConsumo" placeholder="Qtd de mulheres">
+
+                <label for="criancasConsumo">Crianças</label>
+                <input type="number" id="criancasConsumo" placeholder="Qtd de crianças">
+
+                <input type="button" value="Calcular Consumo" onclick="calcularConsumo()">
+                <input type="button" value="Remover Consumo" onclick="removerConsumo()">
+                <div id="resultadoConsumo"></div>
+            </div>
+
+            <div class="form-carnes">
+                <h3>Consumo para Churrasco</h3>
+                <label for="homensChurrasco">Homens</label>
+                <input type="number" id="homensChurrasco" placeholder="Qtd de homens">
+
+                <label for="mulheresChurrasco">Mulheres</label>
+                <input type="number" id="mulheresChurrasco" placeholder="Qtd de mulheres">
+
+                <label for="criancasChurrasco">Crianças</label>
+                <input type="number" id="criancasChurrasco" placeholder="Qtd de crianças">
+
+                <input type="button" value="Calcular Churrasco" onclick="calcularChurrasco()">
+                <input type="button" value="Remover Churrasco" onclick="removerChurrasco()">
+                <div id="resultadoChurrasco"></div>
+            </div>
+
+            <div class="pesquisa-carnes">
+                <h3>Pesquisar Carnes</h3>
+                <input type="text" id="Consultar" placeholder="Digite o nome da carne">
+                <input type="button" value="Pesquisar" onclick="pesquisarCarne()">
+                <input type="button" id="btnRemoverPesquisa" value="Remover pesquisa" onclick="removerPesquisa()" disabled>
+                <div class="cards-container" id="listaCarnes"></div>
+            </div>
+        </section>
+
+
+        <section id="entrar" class="pagina" style="display:none;">
+            <h2>Entrar no Sistema</h2>
+            <form class="form-login">
+                <label for="emailLogin">Email</label>
+                <input type="email" id="emailLogin" placeholder="Digite seu email">
+
+                <label for="senhaLogin">Senha</label>
+                <input type="password" id="senhaLogin" placeholder="Digite sua senha">
+
+                <input type="button" value="Entrar" onclick="alert('Login realizado com sucesso!')">
+            </form>
+        </section>
+
+
+        <section id="assinar" class="pagina" style="display:none;">
+            <h2>Assine o Plano Premium</h2>
+            <div class="plano">
+                <h3>Plano Anual</h3>
+                <p>
+                    Use <b>3 dias grátis</b> (<span id="contador"></span> restantes), depois apenas
+                    <b>50,00 / ano</b>
+                </p>
+                <input type="button" value="Assinar Agora" onclick="alert('Assinatura realizada com sucesso!')">
+            </div>
+        </section>
+    </main>
+
+
+    <div id="cadastroModal" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharCadastro()">&times;</span>
+            <h2>Cadastro do Usuário</h2>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome"><br><br>
+            <label for="email">Email</label>
+            <input type="text" id="email"><br><br>
+            <label for="telefone">Telefone</label>
+            <input type="text" id="telefone"><br><br>
+            <input type="button" value="CADASTRAR" onclick="salvarCadastro()">
+            <input type="button" id="btnRemoverCadastro" value="REMOVER CADASTRO" onclick="removerCadastro()" style="display:none;">
+        </div>
+    </div>
+
+    <div id="dadosUsuario" class="dados-usuario"></div>
+
+    <h1>Lista de Carnes</h1>
+    <table id="tabelaCarnes">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Pedaços</th>
+                <th>Classificação</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="projeto.js"></script>
+</body>
+
+</html>
